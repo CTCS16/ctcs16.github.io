@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陳鼎中｜個人網站</title>
+<meta name="description" content="臺大國家發展研究所研究生，關注資訊隱私、健康資料治理與立法政治。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f4ee; --ink:#1f2328; --muted:#5f6670; --line:#ddd6c8;
+    --accent:#2f5d62; --accent-soft:#e3ece9; --card:#fffdf8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#16181b; --ink:#e8e6e1; --muted:#9aa0a6; --line:#2d3136;
+           --accent:#8cc0b8; --accent-soft:#1f2a29; --card:#1c1f23; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .logo{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--ink)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
+  nav ul a{color:var(--muted)}
+  nav ul{align-items:center}
+  .lang-btn{font:inherit;font-size:13px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;cursor:pointer}
+  .lang-btn:hover{border-color:var(--accent)}
+  @media (max-width:560px){ nav ul{gap:14px;font-size:13px} }
+
+  header{padding:80px 0 64px;display:flex;align-items:center;gap:40px}
+  header .intro{flex:1;min-width:0}
+  .side-photo{width:280px;height:auto;border-radius:14px;border:1px solid var(--line);flex-shrink:0;display:block}
+  @media (max-width:680px){ header{flex-direction:column;align-items:flex-start;gap:28px;padding-top:48px} .side-photo{width:100%;max-width:360px} }
+  .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:500}
+  h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,6vw,48px);line-height:1.3;margin:10px 0 18px}
+  h1 .born{font-family:"Noto Sans TC",sans-serif;font-size:16px;font-weight:400;color:var(--muted);margin-left:14px;letter-spacing:.04em}
+  .lead{font-size:18px;color:var(--muted);max-width:600px}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .btn{border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:14px;color:var(--ink);background:var(--card)}
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-family:"Noto Serif TC",serif;font-size:24px;margin-bottom:24px}
+  h2 small{font-family:"Noto Sans TC";font-size:13px;color:var(--muted);font-weight:400;margin-left:10px;letter-spacing:.08em}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .tag{background:var(--accent-soft);color:var(--accent);font-size:13px;padding:3px 12px;border-radius:6px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:16px}
+  .card h3{font-size:17px;font-weight:500;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .meta{font-size:13px;color:var(--accent);margin-bottom:4px}
+
+  .timeline{list-style:none;border-left:2px solid var(--line);padding-left:22px}
+  .timeline li{position:relative;margin-bottom:22px}
+  .timeline li::before{content:"";position:absolute;left:-29px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .timeline .when{font-size:13px;color:var(--muted)}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#" data-en="Chen Ting-Chung">陳鼎中</a>
+    <ul>
+      <li><a href="#about" data-en="About">關於</a></li>
+      <li><a href="#experience" data-en="Experience">經歷</a></li>
+      <li><a href="#research" data-en="Research">研究</a></li>
+      <li><a href="#contact" data-en="Contact">聯絡</a></li>
+      <li><button id="langBtn" class="lang-btn" type="button">EN</button></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header>
+    <div class="intro">
+    <p class="eyebrow">GRADUATE STUDENT · NTU</p>
+    <h1 data-en="Chen Ting-Chung&lt;span class=&quot;born&quot;&gt;b. 2003&lt;/span&gt;">陳鼎中<span class="born">2003 年生</span></h1>
+    <p class="lead" data-en="M.A. student, Graduate Institute of National Development, National Taiwan University (Globalization and Technology Governance)&lt;br&gt;B.A. in Public Administration, Tamkang University&lt;br&gt;Research areas: information privacy, health data governance">國立臺灣大學國家發展研究所碩士生（主修全球化與科技治理）<br>淡江大學公共行政學系畢業<br>研究領域：資訊隱私、健康資料治理</p>
+    <div class="links">
+      <a class="btn" href="mailto:r15341002@ntu.edu.tw">Email</a>
+      <!-- 有的話可以加：<a class="btn" href="#">CV (PDF)</a> -->
+    </div>
+    </div>
+    <img class="side-photo" src="photo.jpg" alt="陳鼎中">
+  </header>
+
+  <section id="about">
+    <h2 data-en="About Me&lt;small&gt;關於我&lt;/small&gt;">關於我<small>ABOUT</small></h2>
+    <p data-en="My research interests lie at the intersection of law, policy, and digital technology.">本人的研究興趣在法律、政策與數位科技的跨領域議題。</p>
+    <p style="margin-top:12px" data-en="This interest began in high school, when I attended the Symposium on Human Biobank Applications hosted by the Taiwan Biobank Society: my first encounter with the boundaries between technology, public health policy, and privacy rights. I went on to major in public administration and moved steadily toward public law and legal policy.">這份興趣始於高中時參加台灣人體生物資料庫學會的「人體生物資料庫應用研討會」，那是我第一次接觸科技、公衛政策與隱私人權之間的界線。之後我在大學主修公共行政，並一路朝公法與法政策學的方向深入。</p>
+    <p style="margin-top:12px" data-en="At NTU, my research focuses on the information privacy risks of Taiwan&#x27;s National Health Insurance Research Database. I believe that promoting the right to health and protecting information privacy are not a simple either-or choice; both can be preserved through institutional design. I hope to turn what I learn into a tool that lets the medical community, legal scholars, and the public sector speak a common language for dialogue and evaluation, responding to real policy needs.">進入臺大國發所後，本人的研究聚焦於健保資料庫的資訊隱私風險。個人認為，「促進健康權」與「保障資訊隱私權」並非單純的價值選邊，兩者可以透過制度設計被同時保留；本人期待將研究所所學，轉化為讓醫療界、法學界與公部門能共同對話、共同評估的工具，回應實際的政策需求。</p>
+    <div class="tags">
+      <span class="tag" data-en="Information Privacy">資訊隱私</span>
+      <span class="tag" data-en="Right to Health">健康權</span>
+      <span class="tag" data-en="Tiered Information Privacy">層級化資訊隱私權</span>
+      <span class="tag" data-en="NHI Research Database">健保資料庫</span>
+      <span class="tag" data-en="Data Protection Impact Assessment">資料保護影響評估</span>
+      <span class="tag" data-en="Digital Transformation">數位轉型</span>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 data-en="Education &amp; Experience&lt;small&gt;學歷與經歷&lt;/small&gt;">學歷與經歷<small>EXPERIENCE</small></h2>
+    <ul class="timeline">
+      <li>
+        <div class="when" data-en="2026.09 – Present">2026.09 – 現在</div>
+        <strong data-en="M.A. Program, Graduate Institute of National Development, National Taiwan University">國立臺灣大學 國家發展研究所 碩士班</strong>
+        <p style="color:var(--muted);font-size:15px" data-en="Concentration: Globalization and Technology Governance">主修全球化與科技治理</p>
+      </li>
+      <li>
+        <div class="when">2025.07 – 2026.05</div>
+        <strong data-en="Principal Investigator, NSTC Research Grant for College Students">國科會大專學生研究計畫・計畫主持人</strong>
+        <p style="color:var(--muted);font-size:15px" data-en="“The Boundaries of Legislative Investigative Power from the Perspective of Information Privacy,” advised by Prof. Ying-Chu Wu. Examined the balance between legislative investigative power and personal data protection after the 2024 legislative reform.">「從資訊隱私保護看國會調查權限的界線」，指導教授：吳瑛珠教授。探討國會改革後國會調查權與個資保障的平衡。</p>
+      </li>
+      <li>
+        <div class="when">2024.07 – 2024.08</div>
+        <strong data-en="Intern, Environmental Jurists Association">社團法人環境法律人協會・實習生</strong>
+        <p style="color:var(--muted);font-size:15px" data-en="Worked on a project on the impact of climate-driven sea-level rise on Taiwan&#x27;s special municipalities and response strategies; handled data collection and issue discussion, translating research into policy recommendations.">參與「氣候變遷下海平面上升對臺灣直轄市之影響及因應對策」，負責資料蒐集與議題討論，將研究轉化為政策建議。</p>
+      </li>
+      <li>
+        <div class="when">2024.04 – 2024.07</div>
+        <strong data-en="Research Assistant, Department of Public Administration, Tamkang University">淡江大學公共行政學系・研究助理</strong>
+        <p style="color:var(--muted);font-size:15px" data-en="Assisted with literature review for Prof. Ying-Chu Wu&#x27;s NSTC project on the conflict and reconciliation between pluralist democracy and the free mandate of parties and representatives.">吳瑛珠教授國科會計畫「多元民主與自由委任衝突與調和——從多元民主論政黨與代議士的自由委任」，協助整理文獻。</p>
+      </li>
+      <li>
+        <div class="when">2022.09 – 2026.06</div>
+        <strong data-en="B.A. in Public Administration, Tamkang University">淡江大學 公共行政學系 學士</strong>
+        <p style="color:var(--muted);font-size:15px" data-en="Competed in the Feiyuan Cup Public Affairs Case Competition at National Taipei University as a first-year student.">大一參加臺北大學飛鳶盃公共事務個案競賽。</p>
+      </li>
+      <li>
+        <div class="when" data-en="High School">高中</div>
+        <strong data-en="Nanshan High School, New Taipei City">新北市私立南山高級中學</strong>
+        <p style="color:var(--muted);font-size:15px" data-en="Independently attended the Symposium on Human Biobank Applications while writing a research essay.">為撰寫小論文，自主參加「人體生物資料庫應用研討會」。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="research">
+    <h2 data-en="Research &amp; Writing&lt;small&gt;研究與寫作&lt;/small&gt;">研究與寫作<small>RESEARCH</small></h2>
+
+    <div class="card">
+      <p class="meta" data-en="Research Plan · In Progress">研究計畫・進行中</p>
+      <h3 data-en="Constructing Evaluation Indicators for Digital Health Promotion Policy with the Delphi Method">應用德菲法建構數位健康促進政策評估指標之研究</h3>
+      <p data-en="This study asks whether the information privacy risks of the NHI Research Database can be broken down into measurable variables and evaluated alongside existing NHI policy performance indicators. The National Health Insurance Committee&#x27;s monitoring framework covers five dimensions (efficiency, quality of care, effectiveness, resource allocation, and finance) but leaves out the privacy risks of data use. Using a risk-based approach, the study turns the binary “protected / unprotected” framework into a continuous risk spectrum, constructing tiered information privacy as a “sixth dimension,” and uses the Delphi method to build consensus among experts in law, medicine, policy, and public health.">本研究探問：健保資料庫的資訊隱私風險，能不能被拆解為可測量的變項，與既有的健保政策成效指標並列評估？現行健保會監理架構涵蓋效率、醫療品質、效果、資源配置與財務五大構面，卻未將資料使用的隱私風險列為監理項目。本研究嘗試以風險基礎方法，將「保護／不保護」的二元框架轉化為連續的風險光譜，建構「層級化資訊隱私權」，作為既有構面旁的「第六個構面」，並以德菲法讓法律、醫學、政策與公衛等跨領域專家對指標內容達成共識。</p>
+    </div>
+
+    <div class="card">
+      <p class="meta" data-en="NSTC Research Grant for College Students · 2025.07 – 2026.05">國科會大專學生研究計畫・2025.07 – 2026.05</p>
+      <h3 data-en="The Boundaries of Legislative Investigative Power from the Perspective of Information Privacy">從資訊隱私保護看國會調查權限的界線</h3>
+      <p data-en="Principal investigator, advised by Prof. Ying-Chu Wu. Set against the 2024 amendments to the Legislative Yuan&#x27;s powers and Constitutional Court Judgment 113-Hsien-Pan-9 (2024), the project compares legislative investigation in the United States and Germany and argues that the Personal Data Protection Act alone cannot set the limits of legislative investigative power. Borrowing the risk-based approach from anti-money laundering, it distinguishes inherent from residual risk by data type, builds a tiered information privacy model, and proposes amendments to the Law Governing the Legislative Yuan&#x27;s Power.">擔任計畫主持人，指導教授為吳瑛珠教授。以 2024 年國會職權修法與 113 年憲判字第 9 號判決為背景，比較美國、德國的國會調查權法制，指出個人資料保護法不足以作為國會調查權的界線。研究借用防制洗錢的「風險基礎方法」，依資料屬性區分固有風險與抵減後風險，建構「層級化資訊隱私權」調和模型，並對立法院職權行使法提出修法建議。</p>
+    </div>
+
+    <div class="card">
+      <p class="meta" data-en="Course Paper">課程寫作</p>
+      <h3 data-en="Governing the Secondary Use of Health Data: Lessons from the EU EHDS and Challenges for Taiwan">健康資料二次利用治理：歐盟 EHDS 法制的借鏡與台灣的課題</h3>
+      <p data-en="Starting from Academician Chi-Huey Wong&#x27;s call for a health data “national team,” this paper argues that linking and reusing health data cannot adequately protect information privacy and self-determination if it relies on industry self-regulation without sound policy procedures and legal support. It reviews the EU data strategy framework (DGA, DMA, DA, and GDPR) and the European Health Data Space Regulation (EHDS) adopted in 2025, proposing the EHDS as Taiwan&#x27;s main reference. It then examines the scope of health data, the competent authority and independent review bodies, the legal basis for action, and regulatory conflicts, proposing a tiered definition of health data and institutional recommendations through standard-form contract regulation under Article 17 of the Consumer Protection Act.">以翁啟惠院士倡議組成「健康資料國家隊」為切入點，指出健康資料的串聯與二次利用若僅仰賴業者自律，而缺乏完整的政策程序與法制支撐，將難以兼顧資訊隱私與資訊自決的保障。本文整理歐盟資料策略下 DGA、DMA、DA 與 GDPR 的規範架構，以及 2025 年通過的歐洲健康資料空間規則（EHDS），主張我國可以 EHDS 為主軸借鏡；並就健康資料的定義範圍、主管機關與獨立審查機構、行為法依據及法規競合等課題提出檢討，嘗試以層次化方式界定健康資料，並從消費者保護法第 17 條定型化契約管制的途徑提出制度建議。</p>
+    </div>
+
+    <div class="card">
+      <p class="meta" data-en="Quantitative Research · In Progress">量化研究・進行中</p>
+      <h3 data-en="Committee Assignments of District and Party-List Legislators">區域與不分區立委的委員會歸屬</h3>
+      <p data-en="Compares how district and party-list legislators in Taiwan&#x27;s 10th and 11th Legislative Yuan are assigned to the Transportation and Economics Committees.">以第 10、11 屆立法院為範圍，比較區域與不分區立委進入交通、經濟委員會的差異。</p>
+    </div>
+  </section>
+
+
+  <section id="contact">
+    <h2 data-en="Contact&lt;small&gt;聯絡&lt;/small&gt;">聯絡<small>CONTACT</small></h2>
+    <p data-en="Email: &lt;a href=&quot;mailto:r15341002@ntu.edu.tw&quot;&gt;r15341002@ntu.edu.tw&lt;/a&gt;">信箱：<a href="mailto:r15341002@ntu.edu.tw">r15341002@ntu.edu.tw</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" data-en="© 2026 Chen Ting-Chung · Hosted on GitHub Pages">© 2026 陳鼎中 · Hosted on GitHub Pages</div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('[data-en]');
+  els.forEach(function(e){e.setAttribute('data-zh',e.innerHTML);});
+  var btn=document.getElementById('langBtn'), img=document.querySelector('.side-photo');
+  function set(l){
+    els.forEach(function(e){e.innerHTML=e.getAttribute(l==='en'?'data-en':'data-zh');});
+    document.documentElement.lang=l==='en'?'en':'zh-Hant';
+    document.title=l==='en'?'Chen Ting-Chung | Personal Website':'陳鼎中｜個人網站';
+    if(img) img.alt=l==='en'?'Chen Ting-Chung':'陳鼎中';
+    btn.textContent=l==='en'?'中文':'EN';
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  var saved='zh'; try{saved=localStorage.getItem('lang')||'zh';}catch(e){}
+  if(saved==='en') set('en');
+  btn.addEventListener('click',function(){set(document.documentElement.lang==='en'?'zh':'en');});
+})();
+</script>
+</body>
+</html>
